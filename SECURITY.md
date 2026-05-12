@@ -1,58 +1,26 @@
-# Security Policy
+# Security
 
-## Supported Versions
+LicenseLens reads local project metadata and emits local reports. It should not contact package registries, analytics services, or other network endpoints during scans.
 
-Replace this section with the supported versions for `licenselens`.
+## Supported versions
 
-Example:
+The initial `0.x` line receives best-effort fixes on `main`.
 
-```md
-| Version | Supported |
-| --- | --- |
-| .x | Yes |
-| < .0 | No |
-```
+## Reporting a vulnerability
 
-If the project does not publish versioned releases yet, say that clearly.
+Open a private GitHub vulnerability report when available, or create an issue with sensitive details omitted and ask for a secure contact path.
 
-## Reporting a Vulnerability
+Please include:
 
-Please do not report suspected vulnerabilities in public issues, pull requests, or discussions.
+- Version or commit.
+- Operating system and Node version.
+- Reproduction steps using a minimal fixture if possible.
+- Whether local files outside the requested project root were accessed.
 
-Ask maintainers for the private security reporting path before sharing details.
+## Design expectations
 
-If no private reporting path exists yet, ask maintainers through public project channels for a private reporting path. Do not include exploit details, secrets, personal data, or sensitive technical details in public messages.
-
-## What to Include
-
-When a private reporting path is available, include:
-
-- A clear description of the issue.
-- Affected versions, files, packages, workflows, or configuration.
-- Steps to reproduce, proof of concept, or attack scenario when safe to share.
-- Potential impact.
-- Suggested mitigation, if known.
-
-## Response Expectations
-
-Maintainers review good-faith reports as capacity allows.
-
-Do not imply paid support, guaranteed response times, guaranteed fixes, or service-level agreements unless `licenselens` explicitly provides them.
-
-## Scope
-
-In scope:
-
-- Vulnerabilities in licenselens.
-- Insecure default configuration shipped by this project.
-- CI, release, or dependency guidance maintained by this project.
-
-Out of scope:
-
-- General support requests.
-- Requests for guaranteed maintenance timelines.
-- Issues in unrelated downstream projects.
-
-## Disclosure
-
-Coordinate disclosure with maintainers before publishing vulnerability details.
+- No telemetry.
+- No registry lookups in V1.
+- No execution of dependency code.
+- No secret scanning or collection.
+- Errors should name the local file that failed without dumping unrelated environment data.
