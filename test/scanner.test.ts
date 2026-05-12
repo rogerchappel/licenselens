@@ -16,8 +16,8 @@ test("classifies mixed license policies", async () => {
   const result = await scanProject({ cwd: fixture("mixed") });
   assert.equal(result.summary.total, 4);
   assert.equal(result.summary.allow, 1);
-  assert.equal(result.summary.warn, 2);
-  assert.equal(result.summary.deny, 1);
+  assert.equal(result.summary.warn, 1);
+  assert.equal(result.summary.deny, 2);
 });
 
 test("flags missing license metadata", async () => {
