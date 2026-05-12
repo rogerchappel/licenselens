@@ -1,0 +1,13 @@
+lockfileVersion: '9.0'
+
+packages:
+  chalk@5.3.0:
+    resolution: {integrity: sha512-demo}
+    license: MIT
+  copy-left@1.0.0:
+    resolution: {integrity: sha512-demo}
+    license: GPL-2.0-only
+  dev-only@1.0.0:
+    resolution: {integrity: sha512-demo}
+    license: MIT
+    dev: true
