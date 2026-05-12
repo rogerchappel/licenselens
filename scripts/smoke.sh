@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-CLI="$ROOT/dist/cli.js"
+CLI="$ROOT/dist/src/cli.js"
 FIXTURE="$ROOT/test/fixtures/mixed"
 OUT="$ROOT/tmp/licenselens-report.md"
 

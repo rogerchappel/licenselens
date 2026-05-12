@@ -4,15 +4,15 @@
   "description": "Local-first dependency license inventory and policy checks for Node projects.",
   "type": "module",
   "bin": {
-    "licenselens": "./dist/cli.js",
-    "llens": "./dist/cli.js"
+    "licenselens": "./dist/src/cli.js",
+    "llens": "./dist/src/cli.js"
   },
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js"
     }
   },
   "files": [
