@@ -21,12 +21,12 @@ export function toMarkdown(result: ScanResult): string {
     "",
     "## Dependencies",
     "",
-    "| Package | Version | License | Decision | Reason |",
-    "| --- | --- | --- | --- | --- |"
+    "| Package | Version | License | License file | Decision | Reason |",
+    "| --- | --- | --- | --- | --- | --- |"
   ];
 
   for (const dep of result.dependencies) {
-    lines.push(`| ${escapeCell(dep.name)} | ${escapeCell(dep.version)} | ${escapeCell(dep.normalizedLicense.normalized)} | ${dep.decision} | ${escapeCell(dep.reasons.join("; "))} |`);
+    lines.push(`| ${escapeCell(dep.name)} | ${escapeCell(dep.version)} | ${escapeCell(dep.normalizedLicense.normalized)} | ${escapeCell(dep.licenseFile ?? "not found")} | ${dep.decision} | ${escapeCell(dep.reasons.join("; "))} |`);
   }
 
   lines.push("", legalNote());
@@ -47,7 +47,8 @@ export function toHuman(result: ScanResult): string {
 
 function formatDependency(dep: EvaluatedDependency): string {
   const icon = dep.decision === "allow" ? "✓" : dep.decision === "deny" ? "✕" : dep.decision === "warn" ? "!" : "?";
-  return `${icon} ${dep.name}@${dep.version} ${dep.normalizedLicense.normalized} — ${dep.decision} (${dep.reasons.join("; ")})`;
+  const licenseFile = dep.licenseFile ? ` license-file=${dep.licenseFile}` : " license-file=not-found";
+  return `${icon} ${dep.name}@${dep.version} ${dep.normalizedLicense.normalized}${licenseFile} — ${dep.decision} (${dep.reasons.join("; ")})`;
 }
 
 function escapeCell(value: string): string {
