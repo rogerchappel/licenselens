@@ -35,9 +35,10 @@ export async function main(argv = process.argv.slice(2)): Promise<number> {
 }
 
 function parseArgs(argv: string[]): Args {
-  const command = (argv.shift() ?? "help") as Args["command"];
-  if (!["scan", "check", "report", "help", "--help", "-h"].includes(command)) throw new Error(`Unknown command: ${command}`);
-  const args: Args = { command: command === "--help" || command === "-h" ? "help" : command, cwd: process.cwd(), format: "human", includeDev: false };
+  const rawCommand = argv.shift() ?? "help";
+  if (!["scan", "check", "report", "help", "--help", "-h"].includes(rawCommand)) throw new Error(`Unknown command: ${rawCommand}`);
+  const command = rawCommand === "--help" || rawCommand === "-h" ? "help" : (rawCommand as Args["command"]);
+  const args: Args = { command, cwd: process.cwd(), format: "human", includeDev: false };
   while (argv.length > 0) {
     const flag = argv.shift();
     if (flag === "--cwd") args.cwd = resolve(requireValue(flag, argv.shift()));
