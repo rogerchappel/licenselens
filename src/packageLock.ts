@@ -1,5 +1,6 @@
 import { dirname, join } from "node:path";
 import { exists, readJson } from "./fs.js";
+import { findLicenseFile } from "./licenseFiles.js";
 import type { DependencyRecord } from "./types.js";
 
 interface PackageLock {
@@ -29,12 +30,15 @@ async function readLockfilePackages(path: string, packages: Record<string, LockP
     if (!pkgPath.startsWith("node_modules/") || !pkg.version) continue;
     if (pkg.dev && !includeDev) continue;
     const name = pkgPath.replace(/^node_modules\//, "");
-    const packageJsonPath = join(dirname(path), pkgPath, "package.json");
+    const packageDir = join(dirname(path), pkgPath);
+    const packageJsonPath = join(packageDir, "package.json");
     const licenseFromInstalled = await readInstalledLicense(packageJsonPath);
+    const licenseFile = await findLicenseFile(packageDir);
     records.push({
       name,
       version: pkg.version,
       license: stringifyLicense(pkg.license ?? licenseFromInstalled),
+      licenseFile,
       path: pkgPath,
       source: "package-lock",
       direct: rootDeps.has(name)
