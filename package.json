@@ -4,8 +4,8 @@
   "description": "Local-first dependency license inventory and policy checks for Node projects.",
   "type": "module",
   "bin": {
-    "licenselens": "dist/src/cli.js",
-    "llens": "dist/src/cli.js"
+    "licenselens": "./dist/src/cli.js",
+    "llens": "./dist/src/cli.js"
   },
   "main": "./dist/src/index.js",
   "types": "./dist/src/index.d.ts",
@@ -19,7 +19,8 @@
     "dist/src",
     "README.md",
     "LICENSE",
-    "SECURITY.md"
+    "SECURITY.md",
+    "CHANGELOG.md"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",

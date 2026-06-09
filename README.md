@@ -80,3 +80,18 @@ bash scripts/validate.sh
 ## Safety and legal note
 
 LicenseLens is a release-readiness aid, not legal advice. Treat deny/warn results as prompts for human review. The CLI reads local files only and has no telemetry, registry lookups, or secrets handling.
+
+## Release readiness
+
+Run the same checks expected before opening or cutting a release:
+
+```sh
+npm run check
+npm run test
+npm run build
+npm run smoke
+npm run package:smoke
+npm run release:check
+```
+
+Use `npm pack --dry-run` to confirm the published package contains the CLI/runtime files plus README, license, security, support, and release notes.
