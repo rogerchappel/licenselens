@@ -26,6 +26,12 @@ licenselens check --cwd . --format json
 licenselens report --cwd . --output LICENSELENS.md
 ```
 
+The package also publishes the short alias `llens` for the same CLI:
+
+```bash
+llens check --cwd . --format human
+```
+
 - `scan` prints an inventory with allow/warn/deny decisions.
 - `check` exits `2` when denied dependencies are present, which makes it CI-friendly.
 - `report` writes a Markdown report for release notes, PRs, or audit folders.
