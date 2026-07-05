@@ -36,6 +36,17 @@ llens check --cwd . --format human
 - `check` exits `2` when denied dependencies are present, which makes it CI-friendly.
 - `report` writes a Markdown report for release notes, PRs, or audit folders.
 
+To see all three surfaces against a fixture-backed release review, run:
+
+```sh
+bash demo/run-release-license-review.sh
+```
+
+The walkthrough is documented in
+[docs/tutorials/release-license-review.md](docs/tutorials/release-license-review.md),
+with promotion-ready hooks in
+[docs/promo/release-license-review-hooks.md](docs/promo/release-license-review-hooks.md).
+
 ## Policy config
 
 Create `licenselens.config.json` in your project root:
